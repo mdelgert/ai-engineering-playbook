@@ -22,7 +22,7 @@ A process for one engineer who **talks a problem through in ChatGPT** and has **
 |---|---|
 | Typo, copy change, small reversible fix | **Light.** Skip voice. Type [P-LIGHT](docs/prompts.md#p-light) into a T3 thread. |
 | A feature, a bug you don't understand, a new app | **Standard.** Continue below. |
-| Login, money, personal data, migration, deletion, public exposure, CI or agent settings | **Rigorous.** Continue below and add the [rigorous gates](docs/safety-qa-release.md#risk-tiers). |
+| Login, money, personal data, migration, deletion, public exposure, dependencies, CI or agent settings | **Rigorous.** Continue below and add the [rigorous gates](docs/safety-qa-release.md#risk-tiers). |
 
 ### 1. Choose where to talk
 

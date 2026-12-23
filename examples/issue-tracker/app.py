@@ -86,6 +86,13 @@ def form_html(action, title="", body="", status="open", errors=()):
             "<button>Save</button></form>")
 
 
+def netloc_host(url):
+    try:
+        return urlsplit(url).hostname
+    except ValueError:  # malformed, e.g. an unclosed "["
+        return None
+
+
 class Handler(BaseHTTPRequestHandler):
     store = None
     allowed_hosts = ("127.0.0.1", "localhost")
@@ -115,7 +122,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def host_ok(self):
         # Blocks DNS-rebinding: only answer to names we expect.
-        return urlsplit("//" + self.headers.get("Host", "")).hostname in self.allowed_hosts
+        return netloc_host("//" + self.headers.get("Host", "")) in self.allowed_hosts
 
     def route(self):
         parts = urlsplit(self.path).path.strip("/").split("/")
@@ -150,7 +157,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.host_ok():
             return self.page("<p>Unknown host.</p>", 421)
         origin = self.headers.get("Origin")
-        if origin and urlsplit(origin).netloc != self.headers.get("Host"):
+        if origin and origin.partition("://")[2] != self.headers.get("Host"):
             return self.page("<p>Cross-site request refused.</p>", 403)
         length = self.headers.get("Content-Length", "0")
         if not (length.isascii() and length.isdigit()) or int(length) > MAX_REQUEST:

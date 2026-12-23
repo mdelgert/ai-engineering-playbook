@@ -17,7 +17,10 @@ A thought that does not change done-when goes in a note for later, not into the 
 
 ## Stage 0: set up
 
-**You:** open a ChatGPT Project with the [coach prompt](prompts.md#p-coach). Start Voice.
+- **Your hat:** operator. **AI hat:** none yet.
+- **Entry:** a computer with ChatGPT and T3 Code. **Exit:** Project holds the coach prompt and playbook files; repository is a T3 project. **Gate:** none.
+- **Prompt:** [P-COACH](prompts.md#p-coach) in the Project instructions, then start Voice.
+- **Expected output:** the coach names the stage and asks one question.
 
 ## S1 Discovery
 
@@ -35,13 +38,15 @@ A thought that does not change done-when goes in a note for later, not into the 
 >
 > **You:** "Just me. Desktop is fine."
 
-**Expected output:** "One person loses small to-fix notes. They need to record one quickly and later see what is still open."
+**Expected output** (the problem and user in two sentences): "One person loses small to-fix notes. They need to record one quickly and later see what is still open."
 
 ## S2 Goal
 
 - **Your hat:** product owner, cutting. **AI hat:** editor who challenges scope.
 - **Entry:** problem stated. **Exit:** goal, non-goals, done-when, tier. **Gate:** you say "confirmed".
 - **Prompt:** [P-GOAL](prompts.md#p-goal)
+
+**Expected output** (under 120 words, assumptions marked):
 
 > **Coach:** "[S2] Goal: a local page to add, view, edit, close and delete issues that survive a restart. Non-goals: accounts, sync, tags, reminders (assumed you agree). Done when you can do all five and restart without loss. Tier: standard; no login because it only listens on your own machine (assumed). Is phone access really out?"
 >
@@ -52,6 +57,8 @@ A thought that does not change done-when goes in a note for later, not into the 
 - **Your hat:** tester ("how would I know it's wrong?"). **AI hat:** analyst.
 - **Entry:** confirmed goal. **Exit:** every criterion can pass or fail. **Gate:** you confirm.
 - **Prompt:** [P-REQ](prompts.md#p-req)
+
+**Expected output** (numbered pass/fail criteria):
 
 > **Coach:** "[S3]
 > 1. Create with a title (1 to 120 characters) and optional description (up to 2000).
@@ -70,6 +77,8 @@ A thought that does not change done-when goes in a note for later, not into the 
 - **Entry:** criteria confirmed. **Exit:** data, tests, deploy and rollback named. **Gate:** you approve dependencies and exposure.
 - **Prompt:** [P-DESIGN](prompts.md#p-design)
 
+**Expected output** (smallest design, one alternative, what needs approval):
+
 > **Coach:** "[S4] Python standard library, SQLite, server-rendered forms, bound to 127.0.0.1. No dependencies. Deploy copies a versioned folder and switches a `current` link; rollback switches it back. Alternative: a web framework; not worth a dependency here. Approve?"
 >
 > **You:** "Go."
@@ -83,6 +92,8 @@ Then end the call and type *"Write the handoff."* ([template](../templates/hando
 - **Prompt:** [P-BUILD](prompts.md#p-build). **Now stop talking.**
 
 ### A new requirement arrives mid-run
+
+**Expected output** (the triage, then later evidence per criterion):
 
 > **You (in ChatGPT, not the build thread):** "Oh, I also want to see only the open ones. And maybe share it with a friend."
 >
@@ -100,6 +111,8 @@ Then end the call and type *"Write the handoff."* ([template](../templates/hando
 - **Entry:** builder says done. **Exit:** findings fixed or explicitly accepted. **Gate:** you.
 - **Prompt:** [P-REVIEW](prompts.md#p-review), as a subagent or new thread.
 
+**Expected output** (reproducible findings, or "no findings"):
+
 > **Reviewer (simulated):** "Criteria 1-8 pass. One problem: another website open in your browser could submit a form to `127.0.0.1` and create or delete issues. Reproduce: POST `/issues` with a foreign `Origin`; it succeeds."
 >
 > **You:** "Fix it, with a test that fails first."
@@ -110,7 +123,7 @@ The example app carries that check, and a test for it.
 
 ```text
 $ python3 -m unittest
-Ran 10 tests in 5.529s
+Ran 11 tests in 6.031s
 OK
 
 $ node e2e.mjs http://127.0.0.1:8766/      (headless Google Chrome)
@@ -126,7 +139,9 @@ PASS validation message shown
 - **Entry:** reviewed commit. **Exit:** production smoke passes on the expected version. **Gate:** you.
 - **Prompt:** [P-RELEASE](prompts.md#p-release)
 
-This part really happened while writing the example. The deploy switched `current` to 0.2.0 but the server was deliberately not restarted. The smoke test **passed anyway**: the old process was reading the new `VERSION` file through the link. All nine tests of the time were green.
+**Expected output:** commit evidence, backup, deploy, smoke and rollback commands, and a rehearsal. Approve only after reading them.
+
+The following really happened while writing the example. The deploy switched `current` to 0.2.0 but the server was deliberately not restarted. The smoke test **passed anyway**: the old process was reading the new `VERSION` file through the link. All nine tests of the time were green.
 
 The fix was to read the version once, from the real release folder, at startup. A regression test was added and seen to fail (`'ok 9.9.9\n' != 'ok dev\n'`) before the fix.
 
@@ -146,7 +161,9 @@ Lesson: a smoke test is only evidence once you have seen it fail when it should.
 ## S8 Feedback
 
 - **Your hat:** user, a few days later. **AI hat:** note taker.
-- **Entry:** in use. **Exit:** at most three next items, or none. **Prompt:** [P-FEEDBACK](prompts.md#p-feedback)
+- **Entry:** in use. **Exit:** at most three next items, or none. **Gate:** none. **Prompt:** [P-FEEDBACK](prompts.md#p-feedback)
+
+**Expected output** (at most three next items):
 
 > **You (simulated):** "I never write descriptions. Adding takes a scroll."
 >

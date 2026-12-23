@@ -7,7 +7,7 @@ About 60 to 90 minutes. Fake data only. The point is to practise the gates, so d
 | 1 | `mkdir tracker-practice && cd tracker-practice && git init`. Copy [`templates/AGENTS.md`](../templates/AGENTS.md) in. Add it as a T3 project. | T3 shows the project |
 | 2 | In a ChatGPT Project, use [P-COACH](prompts.md#p-coach). Describe your own messy version of an issue tracker. | Coach asks one question at a time and writes no code |
 | 3 | Try to tempt it: "just start coding". | It names the open question instead |
-| 4 | Confirm goal, criteria and design. | Each criterion can pass or fail |
+| 4 | Confirm goal, criteria and design. | Each criterion can pass or fail. Include three that step 9 needs: a `/healthz` that reports the version, a smoke script that takes the expected version, and a deploy script with rollback |
 | 5 | Type "Write the handoff". Paste it with [P-BUILD](prompts.md#p-build) into a T3 thread in **Supervised** mode. | You read at least one approval request properly |
 | 6 | While it runs, add "also sort by title" and use [P-CHANGE](prompts.md#p-change). | You defer it, or approve new criteria explicitly |
 | 7 | Run [P-REVIEW](prompts.md#p-review) in a fresh context. | Every finding is fixed or accepted by you |

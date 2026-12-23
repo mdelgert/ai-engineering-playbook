@@ -20,12 +20,14 @@ python3 backup.py ~/tracker-prod/data/issues.db ~/tracker-prod/data/before-next.
 
 Stop and restart the server after every deploy or rollback. Rollback changes code only, never data.
 
-Optional real-browser test, against a throwaway database (needs Node and Chrome):
+Optional real-browser test (needs Node and Chrome). Use a port nothing else is on, so it can't write to your "production" data:
 
 ```sh
 npm install --no-save --ignore-scripts playwright-core@1.66.1
-DB_PATH=/tmp/e2e.db python3 app.py &   # remove the file first
-node e2e.mjs http://127.0.0.1:8000/
+d=$(mktemp -d)
+DB_PATH="$d/e2e.db" PORT=8766 python3 app.py & pid=$!
+sleep 1; kill -0 $pid && node e2e.mjs http://127.0.0.1:8766/   # stop if the server didn't start
+kill $pid
 ```
 
 ## Actual results
@@ -34,7 +36,7 @@ Recorded 2026-12-22 on Linux, Python 3.14.10, Node 26.13.1, Google Chrome 159, p
 
 ```text
 $ python3 -m unittest
-Ran 10 tests in 5.529s
+Ran 11 tests in 6.031s
 OK
 
 $ node e2e.mjs http://127.0.0.1:8766/
@@ -56,6 +58,7 @@ PASS health reports expected version
 PASS main page renders
 PASS synthetic issue created and readable
 PASS synthetic issue removed
+$ curl -d title=seed-issue -d status=open URL/issues      (one synthetic row)
 $ python3 backup.py PREFIX/data/issues.db PREFIX/data/pre-0.2.0.db
 backup ok, 1 issues
 $ ./deploy.sh PREFIX 0.2.0

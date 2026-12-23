@@ -8,7 +8,7 @@ The only file that names models. Everything else is model-neutral. Recheck month
 | Anthropic | Claude Sonnet 5.6 | everyday work | may make unrequested changes; ask for the smallest sufficient change and a report of what's untested |
 | Anthropic | Claude Haiku 5.5 | cheap, narrow tasks | at low or medium effort may report done without checking; require a real check |
 | Anthropic | Claude Fable 5.2 | hardest long tasks | prune old cautions; name exactly what needs approval |
-| OpenAI | GPT-6.2 Sol | everyday default (start at medium effort) | |
+| OpenAI | GPT-6.2 Sol | everyday default (medium effort is the suggested start for most API workflows) | |
 | OpenAI | GPT-6.3 Astra | hardest work | remove broad style rules one at a time; say how to verify |
 | OpenAI | GPT-6.1 Terra | visual and computer-use work | |
 | OpenAI | GPT-6 Luna | high-volume focused tasks | |
@@ -24,5 +24,6 @@ Official pages (undated, accessed 2026-12-22):
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
 - https://learn.chatgpt.com/docs/models
+- https://learn.chatgpt.com/docs/model-selection
 - https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md
 - https://learn.chatgpt.com/codex/prompting

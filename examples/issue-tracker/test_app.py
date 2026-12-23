@@ -86,6 +86,10 @@ class TrackerTest(unittest.TestCase):
         self.assertEqual(self.call("GET", "/", headers={"Host": "evil.example"})[0], 421)
         self.assertIn("No issues.", self.call("GET", "/")[1])
 
+    def test_malformed_headers_get_a_response(self):
+        self.assertEqual(self.call("GET", "/", headers={"Host": "[bad"})[0], 421)
+        self.assertEqual(self.call("POST", "/issues", {"title": "a"}, {"Origin": "http://[x"})[0], 403)
+
     def test_oversized_and_missing(self):
         self.assertEqual(self.call("POST", "/issues", {"title": "a", "body": "z" * 40000})[0], 413)
         self.assertEqual(self.call("GET", "/issues/999/edit")[0], 404)

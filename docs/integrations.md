@@ -7,7 +7,7 @@ Checked 2026-12-22 against documentation and T3 Code source. **None was tested e
 | Path | Status |
 |---|---|
 | Copy the handoff from ChatGPT into T3 | Works with no setup. **Recommended start.** |
-| ChatGPT web (text) to T3 MCP | Native; **your plan's eligibility is unverified** |
+| ChatGPT web (text) to T3 MCP | Native, but **the official help article names only Business and Enterprise/Edu, web only**. Plus/Pro support rests on staff forum posts: unverified |
 | ChatGPT Voice to T3 custom MCP | Unverified |
 | ChatGPT mobile app to T3 custom MCP | Unverified (help article says web only) |
 | ChatGPT desktop Voice, then a Codex task, then T3 MCP | Unverified (each half is native) |
