@@ -3,6 +3,7 @@
 ## v0.2.0 (2026-12-22)
 
 - The guided simulation is now the primary path: full dialogue for every stage, prompts in place, wait or intervene guidance, light and rigorous variants.
+- Clarified: the deletion risk trigger means data you can't afford to lose; S4 always needs your go-ahead.
 - Integration guide now says which orchestrators were not assessed.
 
 ## v0.1.0 (2026-12-22)

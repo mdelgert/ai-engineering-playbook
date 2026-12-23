@@ -21,7 +21,7 @@ For an AI coach (or a person) to decide: **which stage am I in, what happens nex
 |---|---|---|
 | light | docs, copy, styling, small reversible fix | L only |
 | standard | feature or bug in one area | S1-S8; S1-S4 may be one conversation |
-| rigorous | auth, payments, personal data, migration, deletion, public exposure, dependencies, CI, agent permissions | S1-S8, written design, independent review, human approval of design and release |
+| rigorous | auth, payments, personal data, migration, deleting data you can't afford to lose, public exposure, dependencies, CI, agent permissions | S1-S8, written design, independent review, human approval of design and release |
 
 ## Stages
 
@@ -31,7 +31,7 @@ For an AI coach (or a person) to decide: **which stage am I in, what happens nex
 | S1 | Discovery | problem or user unclear | interview | P-COACH | problem and user in two sentences | none |
 | S2 | Goal | no "done when" or non-goals | agree outcome | P-GOAL | goal, non-goals, done-when, tier | you confirm |
 | S3 | Requirements | behaviour not testable | write acceptance criteria | P-REQ | each criterion can pass or fail | you confirm |
-| S4 | Design | data, interfaces or deploy unknown | propose smallest design | P-DESIGN | approach, data, rollback noted | you, if rigorous |
+| S4 | Design | data, interfaces or deploy unknown | propose smallest design | P-DESIGN | approach, data, rollback noted | you say go; approve dependencies and exposure |
 | S5 | Build | approved handoff, no passing evidence | T3 thread implements | P-BUILD | evidence for every criterion | approvals as asked |
 | S6 | Verify | builder says done | fresh-context review | P-REVIEW | findings fixed or accepted by you | you |
 | S7 | Release | reviewed commit, not live | rehearse, back up, you deploy | P-RELEASE | production smoke passes on expected version | **you** |

@@ -8,7 +8,7 @@ The highest match wins. These tiers are a judgement, not a validated standard.
 |---|---|---|
 | Light | docs, copy, styling | relevant check or build; skim the diff |
 | Standard | features, bug fixes | tests, the real flow exercised, diff read, fresh-context review |
-| Rigorous | auth, payments, personal data, migrations, deletion, public exposure, dependencies, CI, agent config | above, plus abuse and failure cases, a second model if possible, **your** line-by-line review, restore proven, rollback rehearsed |
+| Rigorous | auth, payments, personal data, migrations, deleting data you can't afford to lose, public exposure, dependencies, CI, agent config | above, plus abuse and failure cases, a second model if possible, **your** line-by-line review, restore proven, rollback rehearsed |
 
 A model reviewing a model is useful but is not human verification; their mistakes can correlate.
 

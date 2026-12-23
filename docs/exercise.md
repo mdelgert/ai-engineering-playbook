@@ -12,7 +12,7 @@ About 60 to 90 minutes. Fake data only. The point is to practise the gates, so d
 | 6 | While it runs, add "also sort by title" and use [P-CHANGE](prompts.md#p-change). | You defer it, or approve new criteria explicitly |
 | 7 | Run [P-REVIEW](prompts.md#p-review) in a fresh context. | Every finding is fixed or accepted by you |
 | 8 | Run the app yourself. Create, edit, close, delete, restart. | What you see matches the criteria |
-| 9 | [P-RELEASE](prompts.md#p-release): deploy to a second folder on your machine, smoke test, then roll back. | You have seen the smoke test **fail** once on purpose (wrong version) |
+| 9 | [P-RELEASE](prompts.md#p-release): deploy 0.1.0 to a second folder on your machine and smoke test. Make one small change (P-LIGHT), deploy it as 0.2.0, smoke test, then roll back to 0.1.0. | You have seen the smoke test **fail** once on purpose (wrong version) |
 | 10 | [P-FEEDBACK](prompts.md#p-feedback). | Three items or fewer |
 
 Afterwards compare with [`examples/issue-tracker`](../examples/issue-tracker/README.md). Write down one stage that felt like pure ceremony; drop it next time for that risk tier.

@@ -32,11 +32,11 @@ kill $pid
 
 ## Actual results
 
-Recorded 2026-12-22 on Linux, Python 3.14.10, Node 26.13.1, Google Chrome 159, playwright-core 1.66.1. Run from the working tree before the first commit; CI reruns the unit tests on each push.
+Recorded 2026-12-22 on Linux, Python 3.14.10, Node 26.13.1, Google Chrome 159, playwright-core 1.66.1. Unit and browser tests were rerun on the app code of commit `af498ee`; CI reruns the unit tests on each push, not the browser test. The rehearsal below was run before the first commit, before the later header and argument checks.
 
 ```text
 $ python3 -m unittest
-Ran 11 tests in 6.031s
+Ran 11 tests in 6.033s
 OK
 
 $ node e2e.mjs http://127.0.0.1:8766/

@@ -24,8 +24,8 @@ Use invented data only. Nothing here needs real names, accounts or records.
 
 ## 0 Set up
 
-- **Entry:** ChatGPT and T3 Code available. **Exit:** a ChatGPT Project holding the coach prompt and the playbook files, and an empty repository added to T3.
-- **Do:** paste this into the Project instructions, upload `WORKFLOW.md` and `docs/prompts.md`, then start Voice.
+- **Entry:** ChatGPT and T3 Code available. **Exit:** a ChatGPT Project holding the coach prompt and the playbook files, and a repository with no code yet, holding only a filled-in copy of [`AGENTS.md`](../templates/AGENTS.md), added to T3.
+- **Do:** `git init`, copy `templates/AGENTS.md` in, commit, add it as a T3 project. Paste this into the Project instructions, upload `WORKFLOW.md` and `docs/prompts.md`, then start Voice.
 
 <!-- P-COACH -->
 ```text
@@ -77,7 +77,7 @@ Rules:
 Summarize in under 120 words: who it is for, the problem, the outcome, non-goals, done-when, data involved, risk tier and why. Mark each assumption with "(assumed)". Then ask me the single most important open question, or ask me to confirm.
 ```
 
-> **Coach:** "[S2 Goal] For you. Problem: small to-fix notes get lost and nothing shows what's open. Outcome: a local page to add, view, edit, close and delete issues that survive a restart. Non-goals: accounts, sync, tags, reminders (assumed). Done when all five work and nothing is lost on restart. Data: your own notes; we test with invented ones. Tier: standard, because deletion only affects your local practice data (assumed). Is phone access really out?"
+> **Coach:** "[S2 Goal] For you. Problem: small to-fix notes get lost and nothing shows what's open. Outcome: a local page to add, view, edit, close and delete issues that survive a restart. Non-goals: accounts, sync, tags, reminders (assumed). Done when all five work and nothing is lost on restart. Data: invented notes only. Tier: standard, because deleting a practice note loses nothing you can't retype (assumed). Is phone access really out?"
 >
 > **You:** "Out. But I don't want to delete something by accident."
 >
@@ -149,7 +149,7 @@ Goal: local issue tracker for one person          Tier: standard
 Constraints: Python stdlib, SQLite, 127.0.0.1 only, invented data
 Non-goals: accounts, sync, tags, reminders
 Acceptance criteria: 1-7 as confirmed; 8 refuse cross-site requests
-Current state: empty repository                   Next action: implement
+Current state: AGENTS.md only                      Next action: implement
 Needs my approval: any dependency, any network exposure, deploy
 ```
 
@@ -168,7 +168,7 @@ Keep the change minimal. For each acceptance criterion add a check, and exercise
 Finish with: criteria and evidence (command, exit code, pass/fail/skip counts), commit or diff state, what you did NOT verify, and assumptions. If the same fix fails twice, stop and report.
 ```
 
-> **Agent:** "Read AGENTS.md; the repository is empty, no contradiction. Implementing."
+> **Agent:** "Read AGENTS.md; there is no code yet, no contradiction. Implementing."
 
 **Now stop talking.** Let it read, code and test. Silence is not a problem.
 
@@ -231,11 +231,11 @@ Review the change on <branch or commit> against these acceptance criteria: <crit
 - **Intervene if:** it reports style opinions, or edits files.
 - **New requirement:** not now. Note it for S8 unless it is a defect against a criterion.
 
-A real independent review of this example did find that header bug. **ACTUAL**, current checks (2026-12-22):
+A real independent review of this example did find that header bug. **ACTUAL**, on the app code of commit `af498ee` (2026-12-22):
 
 ```text
 $ python3 -m unittest
-Ran 11 tests in 6.031s
+Ran 11 tests in 6.033s
 OK
 
 $ node e2e.mjs http://127.0.0.1:8766/      (headless Google Chrome)
@@ -265,6 +265,16 @@ Prepare the release of commit <sha> as version <v>. Do not deploy to production.
 > **Agent:** "It passed. The old process reports the new version. Stopping the release."
 >
 > **You:** "Fix that, add a test, send it back through review."
+>
+> **Agent:** "Test failed, then fixed. New commit c3d4e5f (invented)."
+>
+> **Reviewer:** "c3d4e5f re-checked: the old process now reports its own version. No findings."
+>
+> **You:** "Rehearse again."
+>
+> **Agent:** "Without restart the smoke test fails, after restart it passes, rollback passes. Commands attached."
+>
+> **You:** "Approved. I'll run them."
 
 - **Expected output:** the [release template](../templates/release.md), filled in, before you run anything.
 - **Wait** while it rehearses. **Intervene** before any command that touches production data.
@@ -282,15 +292,29 @@ PASS health reports expected version
 PASS main page renders
 ```
 
-Now you deploy, using the commands in the [example README](../examples/issue-tracker/README.md):
+Now you deploy. To try it with the example app, run this from the root of a playbook checkout. This is a **first** release, so there is nothing to back up or roll back to yet.
 
 ```sh
-python3 backup.py ~/tracker-prod/data/issues.db ~/tracker-prod/data/before-0.2.0.db   # skip on the first release
+cd examples/issue-tracker
+./deploy.sh ~/tracker-prod 0.1.0
+DB_PATH=~/tracker-prod/data/issues.db python3 ~/tracker-prod/current/app.py   # leave running
+```
+
+In a second terminal, in the same folder:
+
+```sh
+python3 smoke.py http://127.0.0.1:8000 0.1.0
+python3 smoke.py http://127.0.0.1:8000 0.1.0 --write   # one synthetic issue, removed again
+```
+
+For every **later** release, stop the server and then:
+
+```sh
+python3 backup.py ~/tracker-prod/data/issues.db ~/tracker-prod/data/before-0.2.0.db
 ./deploy.sh ~/tracker-prod 0.2.0
-# restart the server, then:
+# start the server again as above, then in the second terminal:
 python3 smoke.py http://127.0.0.1:8000 0.2.0
-python3 smoke.py http://127.0.0.1:8000 0.2.0 --write   # one synthetic issue, removed again
-# if either fails: ./deploy.sh ~/tracker-prod OLD_VERSION --rollback, then restart
+# if it fails: ./deploy.sh ~/tracker-prod 0.1.0 --rollback, restart, smoke test 0.1.0
 ```
 
 ## S8 Feedback
