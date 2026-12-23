@@ -50,5 +50,15 @@ for path in files:
         for missing in set(re.findall(r"\bP-[A-Z]+\b", path.read_text())) - defined:
             problems.append(f"{path.relative_to(root)}: unknown prompt id {missing}")
 
+# Prompts repeated in the simulation must not drift from the originals.
+def blocks(path, pattern):
+    return dict(re.findall(pattern, (root / path).read_text(), flags=re.M | re.S))
+
+
+original = blocks("docs/prompts.md", r"^## (P-[A-Z]+)\n.*?```text\n(.*?)```")
+for pid, body in re.findall(r"<!-- (P-[A-Z]+) -->\n```text\n(.*?)```", (root / "docs/simulation.md").read_text(), flags=re.S):
+    if original.get(pid) != body:
+        problems.append(f"docs/simulation.md: {pid} differs from docs/prompts.md")
+
 print("\n".join(problems) or f"OK: {len(files)} files")
 sys.exit(bool(problems))

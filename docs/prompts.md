@@ -5,7 +5,7 @@ Replace `<...>`. ChatGPT prompts: P-COACH, P-GOAL, P-REQ, P-DESIGN, P-FEEDBACK. 
 ## P-COACH
 
 ```text
-Coach me through building software using my engineering playbook (WORKFLOW.md and prompts.md in this project, or https://raw.githubusercontent.com/mdelgert/ai-engineering-playbook/v0.1.0/WORKFLOW.md). If you cannot read it, tell me.
+Coach me through building software using my engineering playbook (WORKFLOW.md and prompts.md in this project, or https://raw.githubusercontent.com/mdelgert/ai-engineering-playbook/v0.2.0/WORKFLOW.md). If you cannot read it, tell me.
 
 Rules:
 - Ask ONE question at a time, and only if the answer would change what we do. Keep it short; I may be talking.

@@ -14,7 +14,7 @@ If you generate from the template, delete `examples/` and `docs/research/` unles
 Copy [`templates/playbook.yml`](../templates/playbook.yml) to `.playbook.yml` and record the tag **and** full commit SHA:
 
 ```sh
-git ls-remote https://github.com/mdelgert/ai-engineering-playbook "refs/tags/v0.1.0*"
+git ls-remote https://github.com/mdelgert/ai-engineering-playbook "refs/tags/v0.2.0*"
 ```
 
 Use the line ending in `^{}` if present (the commit behind an annotated tag). Tags can be moved; the SHA can't. Never have agents follow `main` automatically: central instructions are part of your supply chain.

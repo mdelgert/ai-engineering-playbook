@@ -2,8 +2,8 @@
 
 For an AI coach (or a person) to decide: **which stage am I in, what happens next, which prompt applies.**
 
-- Playbook version: `v0.1.0`
-- Pinned form: `https://raw.githubusercontent.com/mdelgert/ai-engineering-playbook/v0.1.0/WORKFLOW.md`
+- Playbook version: `v0.2.0`
+- Pinned form: `https://raw.githubusercontent.com/mdelgert/ai-engineering-playbook/v0.2.0/WORKFLOW.md`
 - Prompts: [docs/prompts.md](docs/prompts.md)
 
 ## Instructions to an AI reading this

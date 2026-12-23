@@ -4,10 +4,12 @@
 
 A process for one engineer who **talks a problem through in ChatGPT** and has **coding agents in [T3 Code](https://github.com/pingdotgg/t3code) build it**. Facts were checked on 2026-12-22; products change weekly.
 
+**Start here: the [guided simulation](docs/simulation.md)** walks one small app from a messy spoken idea to release and feedback. Then do the [exercise](docs/exercise.md).
+
 | You want to | Go to |
 |---|---|
 | Start right now, at your desk | the steps below |
-| See the whole process acted out | [Guided simulation](docs/simulation.md) |
+| Learn the process (main path) | [Guided simulation](docs/simulation.md) |
 | Practise on a fresh project | [Exercise](docs/exercise.md) |
 | Let ChatGPT work out your stage | [WORKFLOW.md](WORKFLOW.md) |
 | Copy a prompt | [Prompts](docs/prompts.md) |
@@ -58,7 +60,7 @@ Then in T3 Code: open a thread on the project, **change the permission mode from
 
 ### 5. Let it work
 
-Stop talking to it. Intervene only on an approval request, a question, a change of scope, or a second failure of the same fix ([when to intervene](docs/simulation.md#when-to-talk-and-when-to-wait)).
+Stop talking to it. Intervene only on an approval request, a question, a change of scope, or a second failure of the same fix ([when to intervene](docs/simulation.md#s5-build)).
 
 ### 6. Verify, release, verify again
 
