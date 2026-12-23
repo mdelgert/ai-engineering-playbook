@@ -1,5 +1,5 @@
 # Save as .playbook.yml in an app repository.
 source: https://github.com/mdelgert/ai-engineering-playbook
-version: v0.2.0
+version: v0.2.1
 commit: <full 40-character SHA>
 copied: []   # files copied into this repo

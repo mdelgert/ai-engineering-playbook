@@ -52,9 +52,23 @@ Say this (in a Project that already has P-COACH, the first sentence is enough):
 
 The coach should ask short questions about what is missing: who it's for, what hurts today, what "done" looks like, what is out of scope, what data is involved. If it starts designing or writing code, say: **"Stop. Which question is still open?"**
 
+Example (**simulated**):
+
+> **You:** "I keep losing little to-fix notes."
+> **Coach:** "[S1 Discovery] Think of the last one you lost. What did you need at that moment?"
+> **You:** "To jot it down and see later what's still open."
+> **Coach:** "[S1] Only you, on one computer?"
+
 ### 4. Hand off (explicitly, in text)
 
-End the voice call, then type: *"Write the handoff."* You get the [handoff block](templates/handoff.md). Read it. Fix anything you didn't mean.
+End the voice call, then type: *"Write the handoff."* You get the [handoff block](templates/handoff.md). Read it. Fix anything you didn't mean. Shortened example (**simulated**):
+
+```text
+Goal: local issue tracker for one person      Tier: standard
+Non-goals: accounts, sync, reminders
+Acceptance criteria: 1. create with a title  2. ... survives restart
+Next action: implement                        Needs my approval: dependencies, deploy
+```
 
 Then in T3 Code: open a thread on the project, **change the permission mode from the default "Full access"** to Supervised or Auto-accept edits, paste the handoff with [P-BUILD](docs/prompts.md#p-build), and send.
 
@@ -64,10 +78,25 @@ Stop talking to it. Intervene only on an approval request, a question, a change 
 
 ### 6. Verify, release, verify again
 
-1. Require evidence: command, exit code, counts, commit SHA ([standard](docs/safety-qa-release.md#evidence-standard)).
-2. Get a fresh-context review for anything beyond the light path ([P-REVIEW](docs/prompts.md#p-review)).
-3. **You** approve and run the deploy ([P-RELEASE](docs/prompts.md#p-release)).
-4. Smoke test production, confirm it reports the version you just shipped, and know the rollback command before you start.
+**Verify.** An agent saying "done" is not evidence. Ask: *"Show each acceptance criterion with the command, exit code, counts and commit. Run the app and use it like a user. What did you not check?"* For standard and rigorous work, then run [P-REVIEW](docs/prompts.md#p-review) in a fresh context. How much is enough: [testing by risk](docs/safety-qa-release.md#testing-how-much-at-each-risk).
+
+**If it fails.** Give the builder the exact output and ask for a test that fails first. After two failed fixes of the same thing, stop and use [P-STUCK](docs/prompts.md#p-stuck) with a fresh context. A flaky pass on retry is not a pass.
+
+**Release.** Use [P-RELEASE](docs/prompts.md#p-release). **You** approve and run the deploy, with a backup taken and the rollback command in front of you.
+
+**Smoke test production.** Check that it reports the version you just shipped, loads, and does one critical action with marked test data. If it fails, roll back first, then debug. With the example app ([setup](examples/issue-tracker/README.md)):
+
+```sh
+python3 smoke.py http://127.0.0.1:8000 0.2.0 --write
+./deploy.sh ~/tracker-prod 0.1.0 --rollback    # only if it failed; then restart the server
+```
+
+A real result from building that app (**actual**). The server had not been restarted after a deploy, and the test correctly refused it:
+
+```text
+FAIL health reports expected version
+[exit 1]
+```
 
 ## What is real here
 

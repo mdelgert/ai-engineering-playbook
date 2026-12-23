@@ -104,6 +104,8 @@ No Sol, Terra or Luna-specific prompting guide was read.
 
 **[rec]** Each completion report lists: acceptance criteria with evidence, commands and results, what was not tested, assumptions. CI is the authority. Keep a small eval set of past failures and rerun it when changing models or instructions.
 
+**Added 2026-12-22 after the first release** [vendor]: "How the Claude Code team thinks about verification" (Addy Osmani, 2026-11-16, https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification, accessed 2026-12-22, read through a summarizing fetch tool). It favors running the real system and end-to-end tests, property and differential tests for edge cases and migrations, one tuned reviewer over several, recording how each commit was verified, running cheap checks first, and escalating after three failed fix rounds. It states no risk tiers.
+
 ## Disagreements and tensions
 
 1. **Context files:** S17 finds cost up and no success gain; S18 finds less runtime and output; S19 finds no correctness effect. Different metrics, tasks and agents.
