@@ -23,6 +23,8 @@ Checked 2026-12-22 against documentation and T3 Code source. **None was tested e
 
 "Grokbot" is ambiguous: this guide reads it as xAI's **Grok Bot** cloud agent. It is different from grok.com connectors, the Grok Build CLI, and T3's "Grok Build" provider (a coding agent that runs *inside* T3).
 
+**Not assessed:** any other orchestrator product, and GitHub Actions or Slack triggers into T3. No support is claimed. For one that speaks remote MCP with OAuth, start with smoke tests 1, 2 and 5 below and treat it as unverified until they pass.
+
 ## What T3 offers outside clients
 
 An MCP server at `https://<environment-address>/mcp` with OAuth (PKCE, dynamic client registration). Cloud assistants need **T3 Connect** so the address is reachable. You choose the access level when approving: read only, supervised, auto-accept edits, auto, or full access. Full access also allows settings and source-control writes. Sign-ins last 30 days; revoke under Settings, Sharing & access.
